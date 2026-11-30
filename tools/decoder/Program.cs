@@ -13,7 +13,7 @@ using System.Runtime.InteropServices;
 unsafe
 {
     string dll = args.Length > 0 ? args[0] : @"C:\Program Files\Roland VS\SOUND Canvas VA\SCCore.dll";
-    bool scanMode = args.Length > 1 && (args[1] == "scan" || args[1] == "enum" || args[1] == "map" || args[1] == "mapall" || args[1] == "voices" || args[1] == "calib" || args[1] == "filt" || args[1] == "lfo" || args[1] == "song" || args[1] == "smf" || args[1] == "drum" || args[1] == "drumsong" || args[1] == "holdnote" || args[1] == "tvftrace" || args[1] == "drumnote" || args[1] == "panscan" || args[1] == "lfotrace" || args[1] == "seq" || args[1] == "revdump" || args[1] == "chodump" || args[1] == "delaytest" || args[1] == "ampramp" || args[1] == "volramp" || args[1] == "volscan" || args[1] == "panramp" || args[1] == "sendramp" || args[1] == "ccscan" || args[1] == "busscan" || args[1] == "partfind" || args[1] == "pokebyte" || args[1] == "progscan" || args[1] == "peek" || args[1] == "partdump" || args[1] == "fxmatrix" || args[1] == "xgvoices" || args[1] == "xgsweep" || args[1] == "slotscan" || args[1] == "matscan" || args[1] == "mattrace" || args[1] == "outfilt" || args[1] == "sampstate" || args[1] == "resetstate" || args[1] == "lfonodes" || args[1] == "chorusin" || args[1] == "envseg" || args[1] == "keysend" || args[1] == "predtrace" || args[1] == "dumpmem" || args[1] == "postrace" || args[1] == "drumprobe" || args[1] == "portatrace" || args[1] == "panprobe" || args[1] == "svfcoef" || args[1] == "svfmel" || args[1] == "xgdrumfilt" || args[1] == "drumnrpn" || args[1] == "gsdrumnrpn" || args[1] == "mapsysex" || args[1] == "chophase" || args[1] == "blkdiff" || args[1] == "svfslew" || args[1] == "partialmix" || args[1] == "voicesolo" || args[1] == "stagedpitch" || args[1] == "pitchword" || args[1] == "pitchmat" || args[1] == "jitterprobe" || args[1] == "svfin" || args[1] == "notebatch" || args[1] == "tvatrace" || args[1] == "onsetprobe" || args[1] == "sysexstress" || args[1] == "sysexreplay" || args[1] == "efxdump" || args[1] == "revir" || args[1] == "choir" || args[1] == "dlyir" || args[1] == "partprobe" || args[1] == "partmap" || args[1] == "efxir" || args[1] == "fxgain" || args[1] == "envtrace" || args[1] == "bulkmap" || args[1] == "drumbulk" || args[1] == "drumreplay" || args[1] == "drumreset" || args[1] == "progorder" || args[1] == "smfstate" || args[1] == "parteq" || args[1] == "ccdiff" || args[1] == "buscap");
+    bool scanMode = args.Length > 1 && (args[1] == "scan" || args[1] == "enum" || args[1] == "map" || args[1] == "mapall" || args[1] == "voices" || args[1] == "calib" || args[1] == "filt" || args[1] == "lfo" || args[1] == "song" || args[1] == "smf" || args[1] == "drum" || args[1] == "drumsong" || args[1] == "holdnote" || args[1] == "tvftrace" || args[1] == "drumnote" || args[1] == "panscan" || args[1] == "lfotrace" || args[1] == "seq" || args[1] == "revdump" || args[1] == "chodump" || args[1] == "delaytest" || args[1] == "ampramp" || args[1] == "volramp" || args[1] == "volscan" || args[1] == "panramp" || args[1] == "sendramp" || args[1] == "ccscan" || args[1] == "busscan" || args[1] == "partfind" || args[1] == "pokebyte" || args[1] == "progscan" || args[1] == "peek" || args[1] == "partdump" || args[1] == "fxmatrix" || args[1] == "xgvoices" || args[1] == "xgsweep" || args[1] == "slotscan" || args[1] == "matscan" || args[1] == "mattrace" || args[1] == "outfilt" || args[1] == "sampstate" || args[1] == "resetstate" || args[1] == "lfonodes" || args[1] == "chorusin" || args[1] == "envseg" || args[1] == "keysend" || args[1] == "predtrace" || args[1] == "dumpmem" || args[1] == "postrace" || args[1] == "drumprobe" || args[1] == "portatrace" || args[1] == "panprobe" || args[1] == "svfcoef" || args[1] == "svfmel" || args[1] == "xgdrumfilt" || args[1] == "drumnrpn" || args[1] == "gsdrumnrpn" || args[1] == "mapsysex" || args[1] == "chophase" || args[1] == "blkdiff" || args[1] == "svfslew" || args[1] == "partialmix" || args[1] == "voicesolo" || args[1] == "stagedpitch" || args[1] == "pitchword" || args[1] == "pitchmat" || args[1] == "jitterprobe" || args[1] == "svfin" || args[1] == "notebatch" || args[1] == "tvatrace" || args[1] == "onsetprobe" || args[1] == "sysexstress" || args[1] == "sysexreplay" || args[1] == "efxdump" || args[1] == "shadowprobe" || args[1] == "revir" || args[1] == "choir" || args[1] == "dlyir" || args[1] == "partprobe" || args[1] == "partmap" || args[1] == "efxir" || args[1] == "fxgain" || args[1] == "envtrace" || args[1] == "bulkmap" || args[1] == "drumbulk" || args[1] == "drumreplay" || args[1] == "drumreset" || args[1] == "progorder" || args[1] == "smfstate" || args[1] == "parteq" || args[1] == "ccdiff" || args[1] == "buscap");
     int program = (args.Length > 1 && !scanMode) ? int.Parse(args[1]) : 73; // flute
     int note    = (args.Length > 2 && !scanMode) ? int.Parse(args[2]) : 72;
     string outWav = args.Length > 3 ? args[3] : "sample_decoded.wav";
@@ -1128,6 +1128,35 @@ unsafe
         System.Runtime.InteropServices.Marshal.Copy((nint)(b + 0x1a73cc0 + 0x200), dump, 0x180 * 4 + 34 * 4, 0x180 * 4);
         File.WriteAllBytes(outp, dump);
         Console.WriteLine($"efxdump {msb:X2} {lsb:X2} -> {outp}");
+        return;
+    }
+    // shadowprobe mode: trace the parameter block (dea0), shadow (dec0) and staging (dee8) bytes
+    //   [4]/[6] across the select flow, to see when the shadow takes the type's defaults.
+    //   args: dll shadowprobe <typeMsbHex> <typeLsbHex>
+    if (args.Length > 1 && args[1] == "shadowprobe")
+    {
+        int msb = Convert.ToInt32(args[2], 16), lsb = Convert.ToInt32(args[3], 16);
+        setSR(32000f); setBS(512); activate(32000f, 512); setThr();
+        var el = new float[512]; var er = new float[512];
+        void Probe(string stage)
+        {
+            byte d4 = *(byte*)(b + 0x1a1dea4), d6 = *(byte*)(b + 0x1a1dea6);
+            byte s4 = *(byte*)(b + 0x1a1dec4), s6 = *(byte*)(b + 0x1a1dec6);
+            byte t4 = *(byte*)(b + 0x1a1deec), t6 = *(byte*)(b + 0x1a1deee);
+            byte e4 = *(byte*)(b + 0x1a1efe0), e6 = *(byte*)(b + 0x1a1efe2);
+            short debc = *(short*)(b + 0x1a1debc);
+            byte dd5a = *(byte*)(b + 0x1a1dd5a);
+            byte m89 = *(byte*)(b + 0x1a73ec0 + 9 * 4);   // mirror reg 0x89 low byte (OD bank)
+            byte m12c = *(byte*)(b + 0x1a73ec0 + 0xac * 4); // mirror reg 0x12C low byte (phaser bank)
+            Console.WriteLine($"{stage,-12} dea0={d4}/{d6} dec0={s4}/{s6} dee8={t4}/{t6} debc={debc} dd5a={dd5a} m89={m89:X2} m12C={m12c:X2}");
+        }
+        GsReset(); flush();
+        fixed (float* pl = el, pr = er) for (int i = 0; i < 8; i++) process(pl, pr, 512);
+        Probe("settle");
+        SendSysEx(Dt1(0x40, 0x03, 0x00, (byte)msb, (byte)lsb)); flush();
+        Probe("select");
+        fixed (float* pl = el, pr = er)
+            for (int i = 0; i < 12; i++) { process(pl, pr, 512); Probe($"blk{i + 1}"); }
         return;
     }
     // ampramp mode: read the per-voice GAIN WORD (the amp value voice_ctrl_ramp_a hands the sampler,
