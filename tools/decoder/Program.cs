@@ -1143,12 +1143,16 @@ unsafe
             byte d4 = *(byte*)(b + 0x1a1dea4), d6 = *(byte*)(b + 0x1a1dea6);
             byte s4 = *(byte*)(b + 0x1a1dec4), s6 = *(byte*)(b + 0x1a1dec6);
             byte t4 = *(byte*)(b + 0x1a1deec), t6 = *(byte*)(b + 0x1a1deee);
+            byte t8 = *(byte*)(b + 0x1a1def0), t9 = *(byte*)(b + 0x1a1def1);
+            byte d8 = *(byte*)(b + 0x1a1dea8), d9 = *(byte*)(b + 0x1a1dea9);
+            byte s8 = *(byte*)(b + 0x1a1dec8), s9 = *(byte*)(b + 0x1a1dec9);
             byte e4 = *(byte*)(b + 0x1a1efe0), e6 = *(byte*)(b + 0x1a1efe2);
             short debc = *(short*)(b + 0x1a1debc);
             byte dd5a = *(byte*)(b + 0x1a1dd5a);
             byte m89 = *(byte*)(b + 0x1a73ec0 + 9 * 4);   // mirror reg 0x89 low byte (OD bank)
             byte m12c = *(byte*)(b + 0x1a73ec0 + 0xac * 4); // mirror reg 0x12C low byte (phaser bank)
-            Console.WriteLine($"{stage,-12} dea0={d4}/{d6} dec0={s4}/{s6} dee8={t4}/{t6} debc={debc} dd5a={dd5a} m89={m89:X2} m12C={m12c:X2}");
+            float c10 = *(float*)(b + 0x1a1af70 + 10 * 4); // coef reg 0x8A
+            Console.WriteLine($"{stage,-12} dea0={d4}/{d6} dec0={s4}/{s6} dee8={t4}/{t6} p8/9 dea0={d8:X2}/{d9:X2} dec0={s8:X2}/{s9:X2} dee8={t8:X2}/{t9:X2} debc={debc} dd5a={dd5a} m89={m89:X2} m12C={m12c:X2} c10={c10:0.000000}");
         }
         GsReset(); flush();
         fixed (float* pl = el, pr = er) for (int i = 0; i < 8; i++) process(pl, pr, 512);
