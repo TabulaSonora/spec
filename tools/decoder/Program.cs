@@ -1067,6 +1067,14 @@ unsafe
         // The output pair is two pointers 0x20 floats apart inside one buffer, exactly as
         // `fx_process_block` hands them over -- the algorithms are written against that spacing.
         var samples = new float[irCount * 2];
+        // Per-frame state slots, matching the engine's efxprobe "trace" mode, to localize the first
+        // frame where a transcription diverges (an output comparison only says that it does).
+        int[] traceSlots = { 0x1E0, 0x1F8, 0x1D8, 0x38, 0x3C, 0x40, 0x44, 0x48,
+                             0x104, 0x108, 0x10C, 0x110, 0x118, 0x134,
+                             0x11C, 0x124, 0x148, 0x14C, 0x150, 0x58, 0x5C, 0x64, 0x6C, 0xE4, 0xF4, 0xFC, 0x1FC,
+                             0x158, 0x15C, 0x160, 0x164, 0x180, 0x184,
+                             0x24, 0x28, 0x2C, 0x30, 0x1DC, 0x1E4 };
+        var trace = new float[irCount * traceSlots.Length];
         var pair = new float[0x40];
         fixed (float* pp = pair)
         {
@@ -1083,11 +1091,16 @@ unsafe
                 algo(bits, bits, pp, pp + 0x20, aBase, bBase, Ve(0x181a1af70));
                 samples[n * 2] = pp[0] * 0.5f;
                 samples[n * 2 + 1] = pp[0x20] * 0.5f;
+                for (int k = 0; k < traceSlots.Length; k++)
+                    trace[n * traceSlots.Length + k] = *(float*)(aBase + traceSlots[k]);
             }
         }
         var bytes = new byte[samples.Length * 4];
         Buffer.BlockCopy(samples, 0, bytes, 0, bytes.Length);
         File.WriteAllBytes(irOut, bytes);
+        var tbytes = new byte[trace.Length * 4];
+        Buffer.BlockCopy(trace, 0, tbytes, 0, tbytes.Length);
+        File.WriteAllBytes(irOut + ".trace", tbytes);
 
         // The state window as the algorithm addresses it, for locating a transcription fault that
         // an output comparison can only tell you exists. `a(X)` in an algorithm is the float at
